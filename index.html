@@ -160,7 +160,7 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:#f0e8d8;font-fa
 <script>
 (function(){
 'use strict';
-var bal=+(localStorage.getItem('gp_bal')||1000);
+var bal=+(localStorage.getItem('gp_bal')||10000);
 var balEl=document.getElementById('bal');
 function setBal(v){bal=Math.max(0,Math.round(v));balEl.textContent=bal;localStorage.setItem('gp_bal',bal);}
 setBal(bal);
@@ -174,14 +174,14 @@ var PC=['#FFD700','#FF6600','#FF2244','#00AAFF','#AA44FF','#44FF88','#fff'];
 function celebrate(big){var n=big?60:28;for(var i=0;i<n;i++){var p=document.createElement('div');p.className='ptcl';var sz=3+Math.random()*8;p.style.cssText='left:'+(10+Math.random()*80)+'%;top:'+(Math.random()*20)+'%;background:'+PC[Math.floor(Math.random()*PC.length)]+';width:'+sz+'px;height:'+sz+'px;animation-delay:'+(Math.random()*.6)+'s;animation-duration:'+(.9+Math.random()*.8)+'s';pEl.appendChild(p);setTimeout(function(){p.remove();},2500);}}
 // SLOTS
 var SYMS=[
-  {id:'seven',e:'7',   lbl:'SEVEN',  col:'#ff2244',bg:'#1e0008',val:500,w:1},
-  {id:'diam', e:'[D]', lbl:'DIAMOND',col:'#00e5ff',bg:'#00141e',val:100,w:2},
-  {id:'star', e:'*',   lbl:'STAR',   col:'#ffd700',bg:'#1a1400',val:50, w:3},
-  {id:'bell', e:'[B]', lbl:'BELL',   col:'#ffa500',bg:'#1a0e00',val:25, w:5},
-  {id:'cher', e:'(C)', lbl:'CHERRY', col:'#ff6688',bg:'#1a000e',val:15, w:7},
+  {id:'seven',e:'7️⃣', lbl:'SEVEN',  col:'#ff2244',bg:'#1e0008',val:500,w:1},
+  {id:'diam', e:'💎',  lbl:'DIAMOND',col:'#00e5ff',bg:'#00141e',val:100,w:2},
+  {id:'star', e:'⭐',  lbl:'STAR',   col:'#ffd700',bg:'#1a1400',val:50, w:3},
+  {id:'bell', e:'🔔',  lbl:'BELL',   col:'#ffa500',bg:'#1a0e00',val:25, w:5},
+  {id:'cher', e:'🍒',  lbl:'CHERRY', col:'#ff6688',bg:'#1a000e',val:15, w:7},
   {id:'bar',  e:'BAR', lbl:'BAR',    col:'#dddddd',bg:'#141414',val:10, w:9},
-  {id:'lem',  e:'[L]', lbl:'LEMON',  col:'#ffee00',bg:'#1a1800',val:5,  w:12},
-  {id:'gr',   e:'(G)', lbl:'GRAPE',  col:'#cc66ff',bg:'#120020',val:3,  w:14}
+  {id:'lem',  e:'🍋',  lbl:'LEMON',  col:'#ffee00',bg:'#1a1800',val:5,  w:12},
+  {id:'gr',   e:'🍇',  lbl:'GRAPE',  col:'#cc66ff',bg:'#120020',val:3,  w:14}
 ];
 var POOL=[];SYMS.forEach(function(s){for(var i=0;i<s.w;i++)POOL.push(s);});
 function rSym(){return POOL[Math.floor(Math.random()*POOL.length)];}
@@ -197,7 +197,7 @@ for(var r=0;r<NR;r++){
   for(var i=0;i<SL*2+4;i++){
     var s=strip[i%SL];var d=document.createElement('div');d.className='sym';
     d.style.cssText='background:'+s.bg+';height:'+SH+'px';
-    d.innerHTML='<span style="color:'+s.col+';font-size:'+(s.id==='bar'?'14px':'26px')+';font-weight:bold">'+s.e+'</span><span class="slbl" style="color:'+s.col+'">'+s.lbl+'</span>';
+    d.innerHTML='<span style="color:'+s.col+';font-size:'+(s.id==='bar'?'16px':'36px')+';font-weight:bold">'+s.e+'</span><span class="slbl" style="color:'+s.col+'">'+s.lbl+'</span>';
     stripEl.appendChild(d);
   }
   reelEl.appendChild(stripEl);rrowEl.appendChild(reelEl);
